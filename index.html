@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusaka Melayu - Muhammad Rosferhan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700&family=Playfair+Display:ital,wght=0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        melayu: {
+                            light: '#f4fbf7',
+                            DEFAULT: '#0b5232', // Hijau Melayu Agung
+                            dark: '#073a23',
+                            gold: '#d4af37',   // Emas Songket Melayu
+                            goldlight: '#fdfcf0'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c5a85c;
+            border-radius: 10px;
+        }
+        /* Motif Melayu Background Accent */
+        .motif-bg {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1.2px, transparent 0);
+            background-size: 24px 24px;
+        }
+        /* Hero pattern blend */
+        .batik-overlay {
+            background-image: url('https://www.transparenttextures.com/patterns/batik-fractal.png');
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-melayu/20 selection:text-melayu-dark motif-bg">
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-melayu/10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-melayu flex items-center justify-center text-melayu-gold shadow-md shadow-melayu/25">
+                    <i class="fa-solid fa-gopuram text-2xl"></i>
+                </div>
+                <div>
+                    <span class="block font-serif text-xl font-bold text-melayu-dark tracking-wide">Pusaka Melayu</span>
+                    <span class="block text-[10px] text-melayu-gold font-bold tracking-widest uppercase">Digital Portofolio</span>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                <a href="#beranda" class="hover:text-melayu transition-colors">Beranda</a>
+                <a href="#galeri" class="hover:text-melayu transition-colors">Koleksi Budaya</a>
+                <a href="#tambah-koleksi" class="hover:text-melayu transition-colors flex items-center gap-1.5 bg-melayu-light px-3 py-1.5 rounded-lg text-melayu"><i class="fa-solid fa-plus-circle"></i> Kelola Warisan</a>
+                <a href="#profil" class="hover:text-melayu transition-colors">Profil Kurator</a>
+            </nav>
+            <a href="#tambah-koleksi" class="md:hidden w-10 h-10 rounded-xl bg-melayu text-white flex items-center justify-center shadow">
+                <i class="fa-solid fa-plus"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-melayu-dark to-melayu text-white py-16 md:py-24">
+        <!-- Golden Decorative Overlay Patterns -->
+        <div class="absolute inset-0 opacity-10 mix-blend-overlay batik-overlay"></div>
+        <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-melayu-gold/20 blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7 space-y-6 text-center md:text-left">
+                <span class="inline-flex items-center gap-1.5 bg-melayu-gold/20 text-melayu-gold text-xs font-bold px-3 py-1.5 rounded-full border border-melayu-gold/30">
+                    <i class="fa-solid fa-star-of-life animate-spin text-[10px]"></i> Eksplorasi Khazanah Nusantara
+                </span>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                    Pesona <span class="text-melayu-gold underline decoration-wavy decoration-1">Kebudayaan</span> Melayu
+                </h1>
+                <p class="text-slate-200 text-base sm:text-lg max-w-2xl font-light leading-relaxed">
+                    Menghidupkan kembali keelokan busana adat melayu tenun, kelezatan santapan pusaka legendaris, serta gemuruh ritme musik kompang tradisional dalam galeri digital modern.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 pt-2">
+                    <a href="#galeri" class="bg-melayu-gold hover:bg-yellow-600 text-melayu-dark font-bold px-6 py-3 rounded-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-solid fa-compass"></i> Jelajahi Galeri
+                    </a>
+                    <a href="#tambah-koleksi" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3 rounded-xl transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-folder-plus"></i> Kelola & Tambah Data
+                    </a>
+                </div>
+            </div>
+            
+            <!-- HERO IMAGE BLOCK WITH AUTOMATIC FAILSAFE AND QUICK UPLOAD -->
+            <div class="md:col-span-5 hidden md:block">
+                <div class="relative p-3 bg-white/5 border border-white/10 rounded-3xl backdrop-blur-sm group/banner">
+                    <!-- FLOATING UPLOAD BUTTON FOR HERO BANNER -->
+                    <div class="absolute top-6 right-6 z-30 opacity-80 group-hover/banner:opacity-100 transition-opacity">
+                        <label for="hero-banner-file" class="cursor-pointer bg-black/60 hover:bg-black/90 text-white text-[11px] font-bold px-3 py-2 rounded-xl backdrop-blur-sm transition-all border border-white/20 flex items-center gap-1.5 shadow">
+                            <i class="fa-solid fa-camera text-melayu-gold"></i> Ganti Foto Banner
+                        </label>
+                        <input type="file" id="hero-banner-file" accept="image/*" onchange="uploadHeroImage(event)" class="hidden">
+                    </div>
+
+                    <div class="aspect-[4/3] rounded-2xl bg-melayu-dark/50 overflow-hidden relative border-2 border-melayu-gold/40 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10"></div>
+                        
+                        <!-- Main Image: image_5af7a3.jpg (Baju Melayu Tenun Songket Dewasa) -->
+                        <img id="hero-right-img" src="image_5af7a3.jpg" alt="Baju Melayu Tradisional" class="w-full h-full object-cover" 
+                             onerror="fallbackHeroImage(this)">
+
+                        <!-- Label Overlay -->
+                        <div class="absolute bottom-4 left-4 right-4 z-20 text-left">
+                            <p class="text-xs font-bold text-melayu-gold tracking-widest uppercase">Koleksi Unggulan</p>
+                            <h3 class="font-serif text-lg font-bold text-white">Baju Adat Melayu Tenun Songket</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY & MAIN MANAGEMENT SECTION -->
+    <main id="galeri" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-grow">
+        
+        <!-- SECTION TITLE -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-melayu-dark mb-3">Galeri Digital Budaya</h2>
+            <div class="h-1 w-20 bg-melayu-gold mx-auto mb-4 rounded-full"></div>
+            <p class="text-slate-600 text-sm">Gunakan saringan kategori di bawah untuk menyaring warisan budaya, atau gunakan tombol kembalikan untuk memulihkan galeri utama.</p>
+        </div>
+
+        <!-- FILTER BUTTONS -->
+        <div class="flex flex-wrap justify-center items-center gap-3 mb-12">
+            <button onclick="filterKategori('Semua')" class="filter-btn active bg-melayu-dark text-white font-semibold px-6 py-2 rounded-full border border-melayu-dark transition-all duration-300 text-sm shadow">Semua</button>
+            <button onclick="filterKategori('Busana')" class="filter-btn bg-white hover:bg-melayu-dark/10 text-melayu-dark font-semibold px-6 py-2 rounded-full border border-melayu-dark/20 transition-all duration-300 text-sm shadow-sm">Busana</button>
+            <button onclick="filterKategori('Kuliner')" class="filter-btn bg-white hover:bg-melayu-dark/10 text-melayu-dark font-semibold px-6 py-2 rounded-full border border-melayu-dark/20 transition-all duration-300 text-sm shadow-sm">Kuliner</button>
+            <button onclick="filterKategori('Kesenian')" class="filter-btn bg-white hover:bg-melayu-dark/10 text-melayu-dark font-semibold px-6 py-2 rounded-full border border-melayu-dark/20 transition-all duration-300 text-sm shadow-sm">Kesenian</button>
+            <button onclick="resetToDefault()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-4 py-2 rounded-full border border-amber-300/50 transition-all duration-300 text-xs shadow-sm flex items-center gap-1.5 ml-0 md:ml-4">
+                <i class="fa-solid fa-rotate-left"></i> Atur Ulang Galeri
+            </button>
+        </div>
+
+        <!-- DYNAMIC GRID CARDS -->
+        <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+            <!-- Rendered dynamically by JavaScript -->
+        </div>
+
+        <!-- ADD ITEM FORM SECTION -->
+        <section id="tambah-koleksi" class="mt-20 bg-white rounded-3xl shadow-xl border border-melayu/10 overflow-hidden">
+            <div class="grid md:grid-cols-12">
+                <div class="md:col-span-5 bg-gradient-to-br from-melayu to-melayu-dark p-8 md:p-12 text-white flex flex-col justify-between relative">
+                    <div class="absolute inset-0 opacity-5 mix-blend-overlay batik-overlay"></div>
+                    <div class="space-y-6 relative z-10">
+                        <span class="text-melayu-gold text-xs font-bold tracking-widest uppercase">Formulir Interaktif</span>
+                        <h3 class="font-serif text-3xl font-bold">Lestarikan Budaya Anda</h3>
+                        <p class="text-slate-200 text-sm leading-relaxed">
+                            Punya informasi pakaian adat khas, makanan melayu legendaris, atau alat kesenian melayu tradisional? Unggah fotonya, beri judul menarik, dan masukkan ke dalam katalog digital ini seketika!
+                        </p>
+                    </div>
+                    <div class="pt-8 border-t border-white/10 text-xs text-melayu-gold/80 flex items-center gap-2 relative z-10">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Disimpan otomatis di memori internal browser Anda.</span>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-7 p-8 md:p-12">
+                    <form id="add-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Nama Warisan Budaya</label>
+                                <input type="text" id="form-title" required placeholder="Contoh: Lancang Kuning Riau" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-melayu focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Kategori Budaya</label>
+                                <select id="form-category" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-melayu focus:border-transparent transition-all">
+                                    <option value="Busana" selected>Busana</option>
+                                    <option value="Kuliner">Kuliner</option>
+                                    <option value="Kesenian">Kesenian</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- CHOOSE PRESET IMAGE OR UPLOAD FILE -->
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Opsi Gambar Cepat (Preset)</label>
+                                <select id="form-image-preset" onchange="usePresetImage(this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-melayu focus:border-transparent transition-all">
+                                    <option value="">-- Gunakan Unggah File Lokal --</option>
+                                    <option value="image_5af7a3.jpg">Busana Melayu Tenun (Jingga)</option>
+                                    <option value="image_5a8741.jpg">Baju Kurung Pernikahan (Putih)</option>
+                                    <option value="image_5a8702.jpg">Kompang & Rebana Tradisional</option>
+                                    <option value="image_5a843c.png">Makan Siang Khas Melayu</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Unggah File Foto Anda sendiri</label>
+                                <div class="relative">
+                                    <input type="file" id="form-image-file" accept="image/*" onchange="previewImageFile(event)" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full">
+                                    <div class="w-full bg-slate-50 border border-dashed border-slate-300 rounded-xl px-4 py-2.5 text-center text-xs font-medium text-slate-600 hover:border-melayu hover:bg-melayu-light/10 transition-all">
+                                        <i class="fa-solid fa-image mr-1"></i> Pilih Berkas Foto...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- IMAGE PREVIEW BOX -->
+                        <div id="upload-preview" class="hidden p-4 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-16 h-16 rounded-xl bg-slate-200 overflow-hidden relative shadow-sm border border-slate-200">
+                                    <img id="img-preview-tag" src="" class="w-full h-full object-cover" onerror="fallbackHeroImage(this)">
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-xs text-slate-400 font-bold uppercase">Sumber Foto Terpilih</p>
+                                    <p class="text-sm font-semibold text-slate-700 truncate max-w-[200px]" id="preview-filename">File_Gambar.jpg</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="cancelImagePreview()" class="text-xs text-red-500 hover:text-red-700 font-bold bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors">
+                                <i class="fa-solid fa-trash-can mr-1"></i> Hapus Foto
+                            </button>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Deskripsi Warisan</label>
+                            <textarea id="form-description" required rows="4" placeholder="Tuliskan latar belakang sejarah, cita rasa, kegunaan, atau filosofinya secara singkat..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-melayu focus:border-transparent transition-all resize-none"></textarea>
+                        </div>
+
+                        <div class="flex justify-end pt-2">
+                            <button type="submit" class="bg-melayu hover:bg-melayu-dark text-white font-bold px-8 py-3.5 rounded-xl transition-all shadow-md shadow-melayu/10 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check"></i> Simpan Koleksi Budaya
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFILE TEAM SECTION -->
+        <section id="profil" class="mt-20">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="font-serif text-3xl font-bold text-melayu-dark mb-3">Profil Kurator Budaya</h2>
+                <div class="h-1 w-20 bg-melayu-gold mx-auto mb-4 rounded-full"></div>
+                <p class="text-slate-600 text-sm">Dedikasi anak negeri dalam mengabadikan peradaban emas Melayu ke dunia maya.</p>
+            </div>
+
+            <div class="flex justify-center">
+                <!-- CURATOR CARD (MUHAMMAD ROSFERHAN) -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-md flex flex-col items-center text-center hover:shadow-xl transition-all duration-300 relative overflow-hidden group max-w-sm w-full">
+                    <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-melayu to-melayu-gold"></div>
+                    <div class="w-24 h-24 rounded-full bg-melayu-light border-4 border-melayu-gold/20 flex items-center justify-center mb-6 overflow-hidden relative">
+                        <span class="text-4xl text-melayu font-serif font-extrabold tracking-wide">MR</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-slate-800">Muhammad Rosferhan</h3>
+                    <p class="text-melayu font-semibold text-xs tracking-widest uppercase mt-1 mb-4">Kurator Utama & Pengembang</p>
+                    <p class="text-slate-500 text-xs leading-relaxed max-w-xs mb-6">
+                        Pencinta sejarah dan pelestari digital adat Melayu. Berdedikasi penuh merancang platform galeri interaktif ini agar khazanah nusantara tetap hidup sepanjang masa.
+                    </p>
+                    <div class="flex gap-3 text-slate-400">
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-50 hover:bg-melayu hover:text-white transition-all flex items-center justify-center text-xs shadow-sm"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-50 hover:bg-melayu hover:text-white transition-all flex items-center justify-center text-xs shadow-sm"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-50 hover:bg-melayu hover:text-white transition-all flex items-center justify-center text-xs shadow-sm"><i class="fa-regular fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-3 pointer-events-none"></div>
+
+    <!-- FOOTER -->
+    <footer class="bg-melayu-dark text-white border-t-4 border-melayu-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="space-y-4 md:col-span-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-melayu-gold">
+                            <i class="fa-solid fa-gopuram"></i>
+                        </div>
+                        <span class="font-serif text-lg font-bold tracking-wide">Pusaka Melayu Digital</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed max-w-md">
+                        Platform dokumentasi budaya digital mandiri untuk mendata kearifan adat, kesenian musik tradisi, pakaian adat melayu, serta santapan khas warisan tanah melayu Riau dan Kepulauan sekitarnya.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-melayu-gold mb-4">Menu Utama</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><a href="#beranda" class="hover:text-white transition-colors">Beranda Utama</a></li>
+                        <li><a href="#galeri" class="hover:text-white transition-colors">Katalog Warisan</a></li>
+                        <li><a href="#tambah-koleksi" class="hover:text-white transition-colors">Tambah Budaya</a></li>
+                        <li><a href="#profil" class="hover:text-white transition-colors">Tim Peneliti</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-melayu-gold mb-4">Peta Wilayah Adat</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Provinsi Riau, Kepulauan Riau, Deli (Sumatera Utara), Jambi, Sambas (Kalimantan Barat), dan Semenanjung Melayu.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+                <p>&copy; 2026 Portofolio Kebudayaan Melayu. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p class="mt-2 sm:mt-0 flex items-center gap-1.5">
+                    Dikembangkan dengan <i class="fa-solid fa-heart text-red-500 animate-pulse"></i> oleh <span class="text-slate-300 font-bold">Muhammad Rosferhan</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT CORE -->
+    <script>
+        // Database Awal berisi berkas referensi asli dari user secara berurutan dan lengkap bergambar
+        const defaultItems = [
+            {
+                id: '1',
+                title: 'Baju Kurung & Busana Melayu Tenun',
+                category: 'Busana',
+                description: 'Busana adat klasik Melayu Dewasa dengan tenunan songket bernuansa jingga kemerahan dan benang emas yang megah. Dilengkapi dengan hiasan mahkota untuk wanita serta tanjak perkasa untuk pria.',
+                imageUrl: 'image_5af7a3.jpg'
+            },
+            {
+                id: '2',
+                title: 'Baju Kurung Pernikahan Klasik',
+                category: 'Busana',
+                description: 'Koleksi busana pengantin Melayu modern bernuansa putih bersih nan suci. Diserasikan bersama kain songket keemasan penutup kain samping pria untuk keagungan sejati.',
+                imageUrl: 'image_5a8741.jpg'
+            },
+            {
+                id: '3',
+                title: 'Kompang & Rebana Tradisional',
+                category: 'Kesenian',
+                description: 'Alat musik ritmis tradisional berupa rebana dan kompang yang dimainkan oleh anak-anak muda rumpun Melayu. Musik pengiring upacara pernikahan, penyambutan tamu terhormat, dan selawat adat.',
+                imageUrl: 'image_5a8702.jpg'
+            },
+            {
+                id: '4',
+                title: 'Makan Siang Tradisional Melayu',
+                category: 'Kuliner',
+                description: 'Cita rasa pusaka khas hidangan rumah makan Melayu seperti Asam Pedas Baung, Udang Galah Goreng, Gurame Acar Kuning, Gulai Salai, dan lalapan segar beralas anyaman adat.',
+                imageUrl: 'image_5a843c.png'
+            }
+        ];
+
+        let cultureItems = [];
+        let currentFilter = 'Semua';
+        let uploadedImageBase64 = null; // Menyimpan data gambar unggahan lokal temporer
+
+        function initApp() {
+            // Load custom hero image if saved
+            const savedHero = localStorage.getItem('culture_portfolio_hero_image');
+            const heroImg = document.getElementById('hero-right-img');
+            if (savedHero && heroImg) {
+                heroImg.src = savedHero;
+            }
+
+            const stored = localStorage.getItem('culture_portfolio_items');
+            if (stored) {
+                cultureItems = JSON.parse(stored);
+                // Memastikan semua item memiliki imageUrl valid
+                cultureItems = cultureItems.map(item => {
+                    if (!item.imageUrl) {
+                        item.imageUrl = 'image_5af7a3.jpg';
+                    }
+                    return item;
+                });
+            } else {
+                cultureItems = [...defaultItems];
+                saveToLocalStorage();
+            }
+            renderGallery();
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('culture_portfolio_items', JSON.stringify(cultureItems));
+        }
+
+        // Fungsi membersihkan cache local storage dan mengembalikan ke setelan awal
+        function resetToDefault() {
+            localStorage.removeItem('culture_portfolio_items');
+            localStorage.removeItem('culture_portfolio_hero_image');
+            cultureItems = [...defaultItems];
+            saveToLocalStorage();
+            renderGallery();
+            
+            // Atur ulang gambar hero visual ke file asal
+            const heroImg = document.getElementById('hero-right-img');
+            if (heroImg) {
+                heroImg.src = 'image_5af7a3.jpg';
+            }
+            
+            showToast('Galeri & Banner berhasil dipulihkan kembali ke setelan default!', 'info');
+        }
+
+        // Fungsi Failsafe Otomatis: Jika gambar lokal (.jpg/.png) tidak termuat, 
+        // sistem langsung merender karya seni SVG songket melayu beresolusi tinggi dengan teks judul & kategori terkait.
+        // Garansi 100% semua kartu tetap memiliki gambar visual yang menawan!
+        function fallbackHeroImage(imgElement, title = "Pesona Melayu", category = "Busana") {
+            const colors = {
+                'Busana': { bg: '#073a23', stroke: '#d4af37', text: '#ffffff' },
+                'Kuliner': { bg: '#422006', stroke: '#d4af37', text: '#ffffff' },
+                'Kesenian': { bg: '#0f172a', stroke: '#d4af37', text: '#ffffff' }
+            };
+            const theme = colors[category] || colors['Busana'];
+            
+            const svgString = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+                    <rect width="600" height="450" fill="${theme.bg}"/>
+                    <!-- Outer Ornamental Border -->
+                    <rect x="20" y="20" width="560" height="410" fill="none" stroke="${theme.stroke}" stroke-width="4" rx="12"/>
+                    <rect x="30" y="30" width="540" height="390" fill="none" stroke="${theme.stroke}" stroke-width="1.5" stroke-dasharray="6,6" rx="8"/>
+                    
+                    <!-- Decorative Corner Tiles -->
+                    <g fill="${theme.stroke}">
+                        <polygon points="20,50 50,20 60,20 20,60"/>
+                        <polygon points="580,50 550,20 540,20 580,60"/>
+                        <polygon points="20,400 50,430 60,430 20,390"/>
+                        <polygon points="580,400 550,430 540,430 580,390"/>
+                    </g>
+                    
+                    <!-- Center Mandala -->
+                    <g transform="translate(300, 225) scale(1.6)">
+                        <circle r="40" fill="none" stroke="${theme.stroke}" stroke-width="2"/>
+                        <path d="M-50,0 L50,0 M0,-50 L0,50" stroke="${theme.stroke}" stroke-width="1" stroke-dasharray="4,4"/>
+                        <polygon points="0,-45 12,-12 45,0 12,12 0,45 -12,12 -45,0 -12,-12" fill="${theme.stroke}" opacity="0.85"/>
+                        <circle r="8" fill="${theme.bg}"/>
+                    </g>
+                    
+                    <!-- Banner Info -->
+                    <rect x="40" y="45" width="120" height="34" rx="17" fill="${theme.stroke}"/>
+                    <text x="100" y="67" fill="${theme.bg}" font-family="'Inter', sans-serif" font-weight="900" font-size="12" text-anchor="middle" letter-spacing="1.5">${category.toUpperCase()}</text>
+                    
+                    <rect x="40" y="330" width="520" height="70" fill="#000000" opacity="0.5" rx="10"/>
+                    <text x="300" y="372" fill="#ffffff" font-family="'Playfair Display', serif" font-weight="bold" font-size="20" text-anchor="middle" letter-spacing="0.5">${title}</text>
+                </svg>
+            `;
+            
+            imgElement.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgString);
+            imgElement.onerror = null; // Menghindari perulangan tak terbatas jika ada kendala rendering
+        }
+
+        // Fungsi untuk mengunggah dan mengganti foto banner utama secara interaktif
+        function uploadHeroImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Ukuran berkas foto banner maksimal 5MB!', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const heroImg = document.getElementById('hero-right-img');
+                if (heroImg) {
+                    heroImg.src = e.target.result;
+                    localStorage.setItem('culture_portfolio_hero_image', e.target.result);
+                    showToast('Foto Banner Utama berhasil diperbarui!', 'success');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Menggunakan preset foto pilihan secara cepat
+        function usePresetImage(filename) {
+            if (!filename) {
+                uploadedImageBase64 = null;
+                document.getElementById('upload-preview').classList.add('hidden');
+                return;
+            }
+            uploadedImageBase64 = filename;
+            document.getElementById('img-preview-tag').src = filename;
+            document.getElementById('preview-filename').textContent = `Menggunakan Preset: ${filename}`;
+            document.getElementById('upload-preview').classList.remove('hidden');
+        }
+
+        // Membaca file gambar lokal yang diunggah dan menyimpannya sebagai Base64
+        function previewImageFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Batasi ukuran file hingga maksimal 5MB
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Ukuran berkas gambar maksimal 5MB!', 'error');
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedImageBase64 = e.target.result;
+                document.getElementById('img-preview-tag').src = uploadedImageBase64;
+                document.getElementById('preview-filename').textContent = file.name;
+                document.getElementById('form-image-preset').value = ""; // Reset preset selection
+                document.getElementById('upload-preview').classList.remove('hidden');
+                showToast('Gambar berhasil diunggah secara lokal!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Membatalkan pratinjau gambar yang dipilih
+        function cancelImagePreview() {
+            uploadedImageBase64 = null;
+            document.getElementById('form-image-file').value = '';
+            document.getElementById('form-image-preset').value = '';
+            document.getElementById('img-preview-tag').src = '';
+            document.getElementById('upload-preview').classList.add('hidden');
+        }
+
+        // Saringan Filter Berdasarkan Kategori
+        function filterKategori(category) {
+            currentFilter = category;
+            
+            // Perbarui visualisasi tombol filter yang aktif
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent.trim() === category) {
+                    btn.className = "filter-btn active bg-melayu text-white font-semibold px-6 py-2 rounded-full border border-melayu transition-all duration-300 text-sm shadow";
+                } else {
+                    btn.className = "filter-btn bg-white hover:bg-melayu-dark/10 text-melayu-dark font-semibold px-6 py-2 rounded-full border border-melayu-dark/20 transition-all duration-300 text-sm shadow-sm";
+                }
+            });
+
+            renderGallery();
+        }
+
+        // Me-render seluruh item galeri dengan sistem penanganan gambar yang sangat aman
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+
+            const filtered = cultureItems.filter(item => {
+                if (currentFilter === 'Semua') return true;
+                return item.category === currentFilter;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-16 text-slate-500 bg-white rounded-3xl border border-dashed border-slate-200 p-8 shadow-sm">
+                        <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fa-solid fa-box-open text-2xl"></i>
+                        </div>
+                        <p class="font-bold text-lg text-slate-700">Koleksi Masih Kosong</p>
+                        <p class="text-xs text-slate-400 max-w-sm mx-auto mt-1">Kategori "${currentFilter}" saat ini tidak memiliki data. Silakan tambahkan koleksi baru menggunakan form di bawah!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const badgeColor = item.category === 'Busana' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' :
+                                   item.category === 'Kuliner' ? 'bg-amber-50 text-amber-700 border-amber-200' : 
+                                   'bg-emerald-50 text-emerald-700 border-emerald-200';
+
+                const cardHtml = `
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1.5 border border-slate-100 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <!-- Foto Budaya dengan Failsafe Generator Otomatis -->
+                            <div class="h-60 bg-slate-100 overflow-hidden relative">
+                                <img src="${item.imageUrl}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                                     onerror="fallbackHeroImage(this, '${item.title}', '${item.category}')">
+                                
+                                <span class="absolute top-4 left-4 ${badgeColor} text-[10px] font-bold px-3 py-1.5 rounded-xl shadow-sm border">
+                                    ${item.category}
+                                </span>
+                            </div>
+                            
+                            <!-- Deskripsi & Teks -->
+                            <div class="p-6 text-left">
+                                <h3 class="text-lg font-serif font-bold text-slate-800 mb-2.5 line-clamp-2 min-h-[56px]">${item.title}</h3>
+                                <p class="text-slate-500 text-xs leading-relaxed line-clamp-3">${item.description}</p>
+                            </div>
+                        </div>
+
+                        <!-- Aksi / Tombol Hapus -->
+                        <div class="p-6 pt-0 flex justify-between items-center">
+                            <span class="text-[10px] text-slate-400 font-medium flex items-center gap-1">
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i> Terverifikasi
+                            </span>
+                            <button onclick="deleteItem('${item.id}', '${item.title}')" class="text-red-500 hover:text-red-700 hover:bg-red-50 px-3 py-1.5 rounded-xl transition-all text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-trash-can"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += cardHtml;
+            });
+        }
+
+        // Menambahkan warisan budaya baru ke dalam list & LocalStorage
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('form-title').value.trim();
+            const category = document.getElementById('form-category').value;
+            const description = document.getElementById('form-description').value.trim();
+
+            if (!title || !description) {
+                showToast('Harap lengkapi semua isian formulir!', 'error');
+                return;
+            }
+
+            // Jika tidak memilih gambar, buat fallback dinamis otomatis agar tidak kosong
+            let imageUrl = '';
+            if (uploadedImageBase64) {
+                imageUrl = uploadedImageBase64;
+            } else {
+                // Failsafe generator: Menggunakan preset foto bawaan sesuai kategori agar dijamin bergambar indah!
+                if (category === 'Busana') imageUrl = 'image_5af7a3.jpg';
+                else if (category === 'Kuliner') imageUrl = 'image_5a843c.png';
+                else imageUrl = 'image_5a8702.jpg';
+            }
+
+            const newItem = {
+                id: Date.now().toString(),
+                title: title,
+                category: category,
+                description: description,
+                imageUrl: imageUrl
+            };
+
+            cultureItems.unshift(newItem); // Tambahkan item di atas tumpukan
+            saveToLocalStorage();
+            renderGallery();
+
+            // Atur ulang isian form
+            document.getElementById('add-form').reset();
+            cancelImagePreview();
+
+            // Tampilkan notifikasi melayang (Toast)
+            showToast(`"${title}" berhasil ditambahkan ke Galeri!`, 'success');
+            
+            // Scroll otomatis menuju grid agar pengguna langsung melihat perubahannya
+            document.getElementById('galeri').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Menghapus data warisan budaya terpilih
+        function deleteItem(id, title) {
+            cultureItems = cultureItems.filter(item => item.id !== id);
+            saveToLocalStorage();
+            renderGallery();
+            showToast(`Berhasil menghapus "${title}"`, 'info');
+        }
+
+        // Tampilan Notifikasi Dinamis (Toast) yang Sangat Halus
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgClass = 'bg-emerald-600 text-white';
+            let icon = 'fa-circle-check';
+            if (type === 'error') {
+                bgClass = 'bg-red-600 text-white';
+                icon = 'fa-circle-xmark';
+            } else if (type === 'info') {
+                bgClass = 'bg-amber-600 text-white';
+                icon = 'fa-circle-info';
+            }
+
+            toast.className = `flex items-center gap-3 px-5 py-3.5 rounded-2xl ${bgClass} shadow-xl transform translate-y-2 opacity-0 transition-all duration-300 text-sm font-semibold pointer-events-auto`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icon} text-base"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // Trigger transisi masuk
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // Transisi keluar & hancurkan element
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Jalankan inisialisasi aplikasi saat jendela browser dimuat sempurna
+        window.onload = initApp;
+    </script>
+</body>
+</html>
